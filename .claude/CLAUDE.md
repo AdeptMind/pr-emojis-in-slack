@@ -135,6 +135,14 @@ All code produced by any agent or skill MUST follow these principles:
 - Run `/pentest` for web application security validation
 - See @.claude/rules/security.md for security rules
 
+## Slack Bot Token
+
+- The bot token of the Slack app "Slack Github PR Emojifier" (bot user ID `U0AKY69R33P`) is in Will's macOS login keychain as `PR_EMOJI_SLACK_BOT_TOKEN`. GitHub does not show saved secrets, so read it from there instead of asking for it
+- Never print it. To save it as a secret on another repository:
+  `security find-generic-password -s PR_EMOJI_SLACK_BOT_TOKEN -w | tr -d '\n' | gh secret set PR_EMOJI_SLACK_BOT_TOKEN -R AdeptMind/<repository>`
+- That repository also needs the variables `PR_EMOJI_SLACK_CHANNEL_ID` and `PR_EMOJI_SLACK_BOT_USER_ID`, and a `pr-emojis.yml` that calls the shared workflow in `AdeptMind/actions`; copy the one in `AdeptMind/auto-dlp`
+- If the token is replaced in Slack, update the keychain entry and the secret on every repository that uses it
+
 ## Context Management
 
 - When context usage reaches the threshold defined by `CONTEXT_COMPACT_THRESHOLD` (default: 75%), proactively run `/compact` to free up context space before continuing work.
